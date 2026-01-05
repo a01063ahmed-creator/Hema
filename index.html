@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى أميرتي هند ❤️</title>
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --dark: #05070a;
+            --gold: #ffd700;
+        }
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--dark);
+            color: #fff; overflow-x: hidden; cursor: crosshair;
+            scroll-behavior: smooth;
+        }
+
+        /* تأثيرات الخلفية */
+        #stars-container, #flowers-container { position: fixed; width: 100%; height: 100%; z-index: -2; pointer-events: none; }
+        .star { position: absolute; background: white; border-radius: 50%; animation: twinkle var(--d) infinite; }
+        .flower { position: absolute; font-size: 20px; animation: fall linear forwards; pointer-events: none; }
+        .trail-heart { position: fixed; color: var(--primary); pointer-events: none; z-index: 9999; animation: flyUp 1s linear forwards; font-size: 15px; }
+        
+        @keyframes twinkle { 0%, 100% { opacity: 0.3; transform: scale(1); } 50% { opacity: 1; transform: scale(1.2); } }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+        @keyframes flyUp { to { transform: translateY(-50px) scale(0); opacity: 0; } }
+
+        /* شاشة الدخول */
+        #lock-screen {
+            height: 100vh; display: flex; justify-content: center; align-items: center;
+            background: #fff; color: #333; z-index: 2000; position: relative; transition: 1s;
+        }
+        .login-card { padding: 45px; border-radius: 40px; border: 3px solid var(--primary); text-align: center; background: white; box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+        input[type="password"] {
+            padding: 15px; width: 220px; border: 2px solid #eee; border-radius: 15px;
+            font-size: 1.2em; text-align: center; outline: none; margin-bottom: 20px;
+        }
+
+        /* المحتوى الرئيسي */
+        #main-content { display: none; opacity: 0; transition: 2s; padding-bottom: 100px; }
+        .container { max-width: 850px; margin: auto; padding: 20px; text-align: center; }
+
+        .glass-box {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 35px; padding: 30px; margin: 25px 0;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        .gallery { 
+            width: 100%; height: 500px; border-radius: 35px; overflow: hidden; 
+            border: 6px solid rgba(255,255,255,0.9); margin: 40px 0; 
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6); 
+        }
+        .slide { width: 100%; height: 100%; object-fit: cover; display: none; transition: 1.5s; }
+
+        #music-btn {
+            position: fixed; top: 20px; right: 20px; background: var(--primary);
+            width: 50px; height: 50px; border-radius: 50%; display: flex;
+            justify-content: center; align-items: center; cursor: pointer;
+            z-index: 1001; box-shadow: 0 0 15px var(--primary); color: white;
+        }
+
+        .gold-team {
+            margin-top: 20px; font-size: 1.8em; font-weight: 900; 
+            background: linear-gradient(to right, #bf953f 20%, #fcf6ba 40%, #b38728 60%, #fbf5b7 80%, #aa771c 100%);
+            background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite;
+        }
+        @keyframes shine { to { background-position: 200% center; } }
+
+        .msg-box { 
+            background: rgba(255,255,255,0.98); color: #222; padding: 40px; 
+            border-radius: 35px; margin: 30px 0; border-right: 12px solid var(--primary); 
+            text-align: right; line-height: 2.2; font-size: 1.15em;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="stars-container"></div>
+    <div id="flowers-container"></div>
+    <audio id="love-audio" loop><source src="music1.mp3" type="audio/mpeg"></audio>
+
+    <div id="music-btn" onclick="toggleMusic()">🎵</div>
+
+    <div id="lock-screen">
+        <div class="login-card">
+            <h2 style="color: var(--primary);">بحبك يا قلبي ❤️</h2>
+            <p>كلمة السر هي الباب لقلبي..</p>
+            <input type="password" id="passInput" placeholder="••••••••">
+            <br>
+            <button style="background: var(--primary); color: white; border: none; padding: 12px 45px; border-radius: 12px; cursor: pointer; font-weight: bold;" onclick="checkPass()">دخول</button>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <div class="container">
+            <h1 style="color: var(--primary); font-size: 3em;">هيما ❤️ هند</h1>
+            
+            <div class="glass-box">
+                <p style="font-size: 1.2em;">بقالنا سوا بنرسم أجمل حكاية:</p>
+                <strong id="timer-display" style="font-size: 1.8em; color: var(--gold);">بنشغل العداد...</strong>
+            </div>
+
+            <div class="gallery">
+                <script>
+                    for(let i=1; i<=15; i++) { document.write(`<img class="slide" src="${i}.jpg">`); }
+                </script>
+            </div>
+
+            <div class="msg-box">
+                <h3 style="color: var(--primary); font-size: 1.6em;">يا أغلى إنسانة في حياتي ❤️</h3>
+                <p>عايز أقولك إني مش بحبك أنا بعشقك، ولو فيه كلمة أكبر من بعشقك كنت قلتها لك.. أنا محظوظ عشان أنتي دخلتي حياتي، أنتي هدية وعوض ربنا ليا عن الدنيا بحالها. أنا جنبك لآخر نفس في عمري وهفضل أتعلم الحب معاكي.</p>
+                <p>أنتي مش بس خطيبتي، أنتي بنتي وأختي وصاحبتي وكل دنيتي. أنا بجد ممتن لكل لحظة بنقضيها سوا، وممتن أكتر لربنا إنه اختارك تكوني من نصيبي.</p>
+                <p>شكراً إنك سبب ضحكتي.. شكراً إني كل ما كنت بحتاجك بلاقيكي.. شكراً إنك بتسمعيني وبتستحمليني بكل جناني.. شكراً إنك حياتي.</p>
+                <p>أوعدك إني هفضل دايماً الأمان والسند ليكي، وهعمل كل اللي أقدر عليه عشان أشوف الضحكة دي دايماً على وشك.</p>
+                <p style="text-align:center; font-weight:bold; color:var(--primary); font-size: 1.4em; margin-top: 25px; border-top: 1px solid #eee; padding-top: 15px;">خلاص هانت، آخر الشهر هتبقي في بيتي يا مراتي ❤️💍</p>
+            </div>
+
+            <footer>
+                <div style="color: #666;">مطور الموقع: <span style="color: #fff; font-weight: bold;">Ahmed magdy</span></div>
+                <div class="gold-team">✨ تيم بارو للابداعات الرقميه ✨</div>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('mousemove', function(e) {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.className = 'trail-heart';
+            heart.style.left = e.pageX + 'px'; heart.style.top = e.pageY + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 1000);
+        });
+
+        const starsContainer = document.getElementById('stars-container');
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 2.5 + 'px';
+            star.style.width = star.style.height = size;
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.top = Math.random() * 100 + 'vh';
+            star.style.setProperty('--d', Math.random() * 3 + 2 + 's');
+            starsContainer.appendChild(star);
+        }
+
+        function createFlower() {
+            const f = document.createElement('div');
+            f.className = 'flower';
+            f.innerHTML = Math.random() > 0.5 ? '🌸' : '❤️';
+            f.style.left = Math.random() * 100 + 'vw';
+            f.style.animationDuration = Math.random() * 3 + 4 + 's';
+            f.style.opacity = Math.random();
+            document.getElementById('flowers-container').appendChild(f);
+            setTimeout(() => f.remove(), 6000);
+        }
+
+        function checkPass() {
+            if (document.getElementById('passInput').value === "2272005") {
+                document.getElementById('lock-screen').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+                setTimeout(() => document.getElementById('main-content').style.opacity = '1', 50);
+                document.getElementById('love-audio').play();
+                setInterval(createFlower, 400);
+                startCounter(); startSlides();
+            } else { alert("ركزي يا هنود.. كلمة السر غلط! ❤️"); }
+        }
+
+        function toggleMusic() {
+            const a = document.getElementById('love-audio');
+            a.paused ? a.play() : a.pause();
+        }
+
+        function startCounter() {
+            let start = new Date();
+            start.setMonth(start.getMonth() - 10);
+            start.setDate(start.getDate() - 24);
+            setInterval(() => {
+                let diff = new Date() - start;
+                let d = Math.floor(diff / (1000*60*60*24));
+                let h = Math.floor((diff / (1000*60*60)) % 24);
+                let m = Math.floor((diff / 1000 / 60) % 60);
+                let s = Math.floor((diff / 1000) % 60);
+                document.getElementById('timer-display').innerHTML = `${d} يوم و ${h}:${m}:${s}`;
+            }, 1000);
+        }
+
+        let slideIdx = 0;
+        function startSlides() {
+            let s = document.getElementsByClassName("slide");
+            for (let i = 0; i < s.length; i++) s[i].style.display = "none";
+            slideIdx++;
+            if (slideIdx > s.length) slideIdx = 1;
+            s[slideIdx-1].style.display = "block";
+            setTimeout(startSlides, 3500);
+        }
+    </script>
+</body>
+</html>
